@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <span class="blip" aria-hidden="true"></span>
+    <div>
+      <h1>Token Radar</h1>
+      <p class="tagline">Protocols whose token does not exist yet, ranked by what that token would be worth — and how to farm each one before it launches.</p>
+    </div>
+  </div>
+  <p class="provenance" id="provenance"></p>
+</header>
+
+<section class="model-note" id="model-note" aria-label="How the ranking works"></section>
+
+<section class="stats" id="stats" aria-label="Board statistics"></section>
+
+<section class="controls" aria-label="Filter and sort the board">
+  <label>Search <input id="q" type="search" placeholder="name or slug"></label>
+  <label>Category <select id="cat"></select></label>
+  <label>Chain <select id="chain"></select></label>
+  <label>Sort by
+    <select id="sort">
+      <option value="rank">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7d TVL change</option>
+      <option value="age">Age (no token longest)</option>
+      <option value="name">Name</option>
+    </select>
+  </label>
+  <label class="check"><input id="wl" type="checkbox"> Watchlist only</label>
+  <span class="count" id="count"></span>
+</section>
+
+<section id="detail" class="detail" hidden></section>
+
+<main>
+  <table class="board" id="board" aria-label="Ranked board of pre-token protocols">
+    <thead>
+      <tr>
+        <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+        <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+        <th class="num">Implied value</th><th>Model factors</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+
+<section class="live" aria-label="Already trading">
+  <h2>Already trading — set aside, never ranked</h2>
+  <p class="live-note">These protocols' tokens exist. The radar shows the market's own value for them and keeps them off the board; their market-cap/TVL ratios are what price the board's categories.</p>
+  <table class="board live-table">
+    <thead><tr><th>Protocol</th><th>Symbol</th><th>Category</th><th class="num">Market cap</th><th class="num">TVL</th><th class="num">7d</th></tr></thead>
+    <tbody id="live-rows"></tbody>
+  </table>
+</section>
+
+<footer>
+  <p>Implied value is this radar's own model claim, read off the snapshot's figures alone: TVL priced at the median market-cap/TVL multiple of already-tokenised protocols in the same category, adjusted for seven-day momentum, for how long the protocol has run with no token, and for how many chains it spans. It is not a prediction that a token will be issued.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
